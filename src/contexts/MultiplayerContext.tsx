@@ -59,7 +59,7 @@ export function MultiplayerProvider({ children }: { children: ReactNode }) {
     try {
       // Initialize socket connection
       const newSocket = io(process.env.NODE_ENV === 'production' 
-        ? 'https://game-production.up.railway.app' 
+        ? 'https://multiplayer-escape-room-backend.onrender.com' 
         : 'http://localhost:3001');
       setSocket(newSocket);
 
