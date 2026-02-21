@@ -58,7 +58,9 @@ export function MultiplayerProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       // Initialize socket connection
-      const newSocket = io('http://localhost:3001');
+      const newSocket = io(process.env.NODE_ENV === 'production' 
+        ? 'https://game-production.up.railway.app' 
+        : 'http://localhost:3001');
       setSocket(newSocket);
 
       newSocket.on('connect', () => {
